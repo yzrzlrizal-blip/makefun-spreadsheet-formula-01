@@ -1,0 +1,24 @@
+HOUR-SAVER: clean, deduped, sorted list from a messy paste
+
+Sheets (Excel 365: same, drop ARRAYFORMULA):
+=ARRAYFORMULA(SORT(UNIQUE(FILTER(LOWER(TRIM(A2:A1000)),A2:A1000<>""))))
+
+A as pasted → result spilled from one cell:
+" Ana@Mail.com " → ana@mail.com
+ben@mail.com     → ben@mail.com
+ANA@mail.com     → cara@mail.com
+(blank)             duplicates, blanks, spaces and
+ cara@mail.com     capitals gone; sorted A–Z
+
+When: any signup/invite list pasted from forms or chats — an hour
+of find-replace, dedupe and sorting becomes one self-updating cell.
+
+Checklist:
+• #REF! "would overwrite" — clear cells below/right; it spills.
+• Nothing returns — data below row 2 or past 1000: widen both
+  ranges together, keep them identical.
+• A "duplicate" survives — non-breaking spaces from web pastes:
+  wrap range in SUBSTITUTE(A2:A1000,CHAR(160)," ").
+• Numbers sort as text — they arrived as text; never VALUE() a
+  mixed list, blanks error.
+• Excel #NAME? — you kept ARRAYFORMULA; Excel doesn't need it.
